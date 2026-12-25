@@ -1,0 +1,1 @@
+This is a set of shims that allows you to wasm compile mg emacs and openemacs in the iOS a-shell enviornment.
