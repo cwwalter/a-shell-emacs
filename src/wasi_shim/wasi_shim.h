@@ -104,6 +104,14 @@ __attribute__((weak)) int dup2(int o, int n) { errno = ENOSYS; return -1; }
 __attribute__((weak)) int openpty(int *a, int *b, char *n, struct termios *t, struct winsize *w) { errno = ENOSYS; return -1; }
 __attribute__((weak)) int login_tty(int fd) { errno = ENOSYS; return -1; }
 __attribute__((weak)) int spawncli(int f, int n) { return 0; }
+
+struct buffer;
+__attribute__((weak)) FILE *runopenin(const char *d, char *const a[], pid_t *p, int fl, int fd) { errno = ENOSYS; return NULL; }
+__attribute__((weak)) FILE *runopen(const char *d, char *const a[], pid_t *p, int fl) { errno = ENOSYS; return NULL; }
+__attribute__((weak)) int runclose(FILE *fp, pid_t p) { return -1; }
+__attribute__((weak)) int runbuf(const char *d, char *const a[], struct buffer *b) { errno = ENOSYS; return -1; }
+
+
 __attribute__((weak)) void err(int eval, const char *fmt, ...) { va_list ap; va_start(ap, fmt); if (fmt) vfprintf(stderr, fmt, ap); va_end(ap); fprintf(stderr, ": %s\n", strerror(errno)); exit(eval); }
 __attribute__((weak)) void errx(int eval, const char *fmt, ...) { va_list ap; va_start(ap, fmt); if (fmt) vfprintf(stderr, fmt, ap); va_end(ap); fprintf(stderr, "\n"); exit(eval); }
 __attribute__((weak)) void warn(const char *fmt, ...) { va_list ap; va_start(ap, fmt); if (fmt) vfprintf(stderr, fmt, ap); va_end(ap); fprintf(stderr, ": %s\n", strerror(errno)); }
