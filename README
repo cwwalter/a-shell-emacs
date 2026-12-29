@@ -1,1 +1,15 @@
 This is a set of shims that allows you to wasm compile mg emacs and openemacs in the iOS a-shell enviornment.
+
+Current notes for how to build:
+
+In src directory: untar mg.tar.gz file
+mv mg-5.0 mg
+Edit config.h if necessary
+cp config.h mg/src/
+
+5.0 adds mouse commands.  They don't seem compatible wiht the a-shell selection system etc.  So,
+in order to keep using the a-shell system you need to add
+
+xterm-mouse-mode 0 
+
+to your .mg file.
