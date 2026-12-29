@@ -1,6 +1,12 @@
 This is a set of shims that allows you to wasm compile mg emacs and openemacs in the iOS a-shell enviornment.
 
-Current notes for how to build:
+mg can be found here:
+https://github.com/troglobit/mg
+
+These shims can also be used to build the much simpler openemacs (https://github.com/DavidSatimeWallin/openemacs).
+I built that first as a test.
+
+Current notes for how to setup to build mg:
 
 In src directory: untar mg.tar.gz file
 mv mg-5.0 mg
